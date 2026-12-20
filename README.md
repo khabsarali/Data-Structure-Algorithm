@@ -15,3 +15,13 @@ BS Software Engineering, UAJK | Session 2025–2029
 Nine independent C++ programs cover the seven lab topics. Each has its own main function: compile one source file at a time. Each lab folder includes task explanations, examples, compilation instructions and Roman Urdu notes.
 
 Arrays use a capacity of 100 integers and 1-based user positions. Invalid sizes, malformed numeric input, full-array insertions and invalid positions are rejected. Value-based insertion inserts before the first matching target; value-based deletion removes the first match. Address-based operations use a real pointer derived from a validated position, not an arbitrary typed memory address. Binary search requires ascending input and returns the first match. Linked lists release all allocated nodes.
+
+## Automated regression tests
+
+Install Python 3 and a C++17-capable `g++` compiler on PATH. From the repository root:
+
+```bash
+python3 tests/run_labs.py
+```
+
+On Windows, use `python tests/run_labs.py` if Python is available under that command. The runner compiles each of the nine independent programs with warnings enabled into a temporary directory and checks 34 normal and boundary cases. It verifies exit codes and relevant output without relying on memory addresses. No build artifacts are left in the repository.
